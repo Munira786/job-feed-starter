@@ -1,0 +1,8 @@
+- Broke: city aliases and dedupe were case-sensitive; `min_years` took the highest number, not the lowest.
+- Also broke (untested): dedupe ran before the fresher filter, so a senior listing could hide a fresher one.
+- Also: plain `pytest -q` could not import `jobfeed`; added a root `conftest.py`.
+- Changed: fixed the above; the feed is now newest first and keeps the newest duplicate. Tests are untouched.
+- Track: frontend. `docs/index.html` reads `docs/feed.json`; after data changes run `python build.py`.
+- Threw away: the backend track, any framework or JS build step, and re-doing the cleaning rules in JavaScript.
+- Left as is: some "Senior" titles say "Fresher"; the feed trusts the experience field.
+- Limits: not tested on real phones; no automated tests for the page or the dedupe-order fix; feed.json is rebuilt by hand.
